@@ -11,7 +11,7 @@ The goal is simple: provide a powerful, versatile and accessible environment for
 
 ## 🖥️ A complete desktop-style workspace
 
-GTFS Tool features a ribbon-based interface inspired by classic Microsoft Office applications and the Metro UI design philosophy.
+GTFS Tool features a classic ribbon-based interface.
 
 Rather than hiding functionality behind layers of menus, the ribbon organizes tools into dedicated tabs and functional groups.
 
