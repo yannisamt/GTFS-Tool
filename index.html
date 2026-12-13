@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTFS Tool</title>
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div id="titlebar"><b><img src="icons/title.svg" alt="GTFS Tool" class="logo"></b><nav id="tabs"></nav>
+    <div id="search"><input type="search" id="q" placeholder="Search for a route or stop" data-i18n-placeholder="Rechercher ligne ou arrêt" autocomplete="off"><div id="results" hidden></div></div></div>
+  <div id="ribbon"></div>
+</header>
+<main id="main" data-view="home">
+  <aside id="side" hidden></aside>
+  <div id="stage">
+    <div id="mapwrap"><div id="map"></div><div id="count"></div><div id="ctx" hidden></div></div>
+    <div id="view"></div>
+    <aside id="insp"><div id="inspHead"></div><div id="inspBody"></div></aside>
+  </div>
+</main>
+<footer>
+  <button id="bPlay" title="Play / pause (Space)" data-i18n-title="Lecture / pause (Espace)"></button>
+  <span id="clock">--:--:--</span>
+  <input type="range" id="slider" min="0" max="86400" step="30" value="28800" aria-label="Time" data-i18n-aria="Heure">
+  <select id="speed" aria-label="Speed" data-i18n-aria="Vitesse"><option value="1">×1</option><option value="10">×10</option><option value="30" selected>×30</option><option value="60">×60</option><option value="300">×300</option><option value="1200">×1200</option></select>
+  <span id="dateLabel"></span>
+</footer>
+<dialog id="dialog"></dialog>
+<div id="busy" hidden><div class="spinner"></div><span id="busyMsg"></span></div>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="file" accept=".zip" multiple hidden>
+<input type="file" id="geoFile" accept=".geojson,.json,.kml" multiple hidden>
+<input type="file" id="pbFile" accept=".pb,.bin,application/octet-stream" hidden>
+<input type="file" id="projFile" accept=".json" hidden>
+<input type="file" id="dbFile" accept=".sql,.sqlite,.sqlite3,.db,.json,.xml,.xlsx,.mdb,.accdb" multiple hidden>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/worker.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/io.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/map.js"></script>
+<script src="js/inspector.js"></script>
+<script src="js/view-tables.js"></script>
+<script src="js/view-calendar.js"></script>
+<script src="js/view-timeline.js"></script>
+<script src="js/health.js"></script>
+<script src="js/view-home.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/view-planner.js"></script>
+<script src="js/view-file.js"></script>
+<script src="js/db-formats.js"></script>
+<script src="js/edit-model.js"></script>
+<script src="js/routing.js"></script>
+<script src="js/view-editor.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ribbon.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

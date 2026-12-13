@@ -1,0 +1,12 @@
+{
+  "name": "GTFS Tool",
+  "short_name": "GTFS Tool",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#4a00ff",
+  "theme_color": "#4a00ff",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
