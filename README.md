@@ -8,6 +8,10 @@ Originally conceived as a simple GTFS viewer, the project evolved into a compreh
 
 The goal is simple: provide a powerful, versatile and accessible environment for anyone interested in working with public transport data.
 
+![](image-intégrée)
+
+![](image-intégrée)
+
 ## 🖥️ A complete desktop-style workspace
 
 GTFS Tool features a ribbon-based interface inspired by classic Microsoft Office applications and the Metro UI design philosophy.
@@ -15,6 +19,7 @@ GTFS Tool features a ribbon-based interface inspired by classic Microsoft Office
 Rather than hiding functionality behind layers of menus, the ribbon organizes tools into dedicated tabs and functional groups.
 
 This approach provides:
+
 - Clearly organized tools and commands.
 - Quick access to frequently used features.
 - Dedicated workspaces for different tasks.
@@ -34,6 +39,7 @@ Unlike client-server platforms, GTFS Tool does not rely on a central server to p
 Instead, each user manages their own data sources and works directly with them.
 
 This means:
+
 - Users configure their own GTFS feed URLs.
 - Users configure their own GTFS-RT endpoints.
 - Local GTFS archives can be imported and explored.
@@ -68,6 +74,7 @@ GTFS Tool also supports GTFS Realtime (GTFS-RT), allowing users to work with rea
 The application supports multiple data formats, making it possible to move information between GTFS Tool and other software or workflows.
 
 Available formats and data interfaces include:
+
 - GTFS
 - GTFS Realtime
 - SQL
@@ -105,54 +112,30 @@ Whether you simply want to visualize a transport network or build and manipulate
 
 **Built for public transport data enthusiasts, GTFS developers, mapping enthusiasts and anyone who enjoys exploring the world of public transportation.**
 
-## Lancer
+  
+## Getting Started
 
-- **Simple** : ouvrir `index.html` (connexion requise pour la carte).
-- **Avec proxy CORS et cookies** : `python3 proxy/server.py` puis http://localhost:8000 (le proxy est détecté automatiquement).
-- **Proxy avec `index.html` ouvert par double-clic** : ajouter `--allow-file-origin`, puis saisir `http://localhost:8000/proxy?url={url}` dans « Proxy CORS ».
-- **En ligne** : déposer le dossier sur un hébergement statique ; pour un proxy, voir `proxy/cloudflare-worker.js`.
+- **Simple**: open index.html (an internet connection is required for the map).
+- **With CORS and cookie proxy**: run python3 proxy/server.py, then open [http://localhost:8000](http://localhost:8000) (the proxy is detected automatically).
+- **Proxy with ****index.html**** opened via double-click**: add --allow-file-origin, then enter http://localhost:8000/proxy?url={url} in the "CORS Proxy" field.
+- **Online**: upload the folder to a static hosting provider; for proxy setup, see proxy/cloudflare-worker.js.
 
-Les URL en `http://` ne sont pas accessibles depuis une page `https://` sans proxy.
+http:// URLs cannot be accessed from an https:// page without a proxy.
 
-## Organisation
+## Project Structure
 
-| Fichier | Rôle |
-|---|---|
-| js/worker.js | lecture ZIP/CSV, indexation, export GTFS filtré |
-| js/data.js | fusion des flux, calendrier, véhicules, passages |
-| js/realtime.js | décodeur GTFS-RT, retards, alertes |
-| js/map.js, inspector.js | carte et fiches |
-| js/view-*.js, health.js | accueil, tableaux, calendrier, timeline, santé |
-| js/storage.js, io.js | mémorisation (IndexedDB, localStorage, cookies), imports, exports |
-| js/planner.js, view-planner.js | calculateur d'itinéraire (RAPTOR) |
-| js/view-file.js | volet Fichier |
-| js/edit-model.js, view-editor.js | édition et création de GTFS, projets enregistrés dans IndexedDB |
-| js/routing.js | tracés suivant les routes OSM (bus / voiture) |
+| File | Purpose |
+| --- | --- |
+| js/worker.js | ZIP/CSV reading, indexing, filtered GTFS export |
+| js/data.js | Feed merging, calendars, vehicles, stop times |
+| js/realtime.js | GTFS-RT decoder, delays, alerts |
+| js/map.js, inspector.js | Map and detail panels |
+| js/view-*.js, health.js | Home, tables, calendar, timeline, feed health |
+| js/storage.js, io.js | Persistence (IndexedDB, localStorage, cookies), imports, exports |
+| js/planner.js, view-planner.js | Journey planner (RAPTOR) |
+| js/view-file.js | File pane |
+| js/edit-model.js, view-editor.js | GTFS editing and creation, projects saved in IndexedDB |
+| js/routing.js | Route geometry following OSM roads (bus / car) |
 | icons/, js/icons.js | Fluent System Icons (Microsoft, MIT) |
-| js/ribbon.js, app.js | ruban et événements |
-| js/i18n.js | langues de l'interface : anglais (défaut), français, espagnol, allemand, italien, portugais |
-
-## Édition
-
-Onglet « Édition » : nouveau GTFS ou copie modifiable d'un flux chargé. Chaque modification est enregistrée dans le navigateur (IndexedDB), même si aucun autre stockage n'est activé. « Fichier > Enregistrer en GTFS » produit le ZIP.
-
-Suivi des routes : serveur Valhalla public (profils `bus` / `auto`), ou calcul local à partir des données Overpass. Adresses modifiables dans « Routage » ; les serveurs publics sont à utiliser modérément.
-
-## Bases de données
-Onglet Fichier (et ruban Carte) : export de toutes les tables en SQL, SQLite, JSON statique, XML (structure `dataroot`, celle de Microsoft Access) ou Excel (.xlsx), et réimport de ces mêmes formats.
-
-- Access (`.mdb`, `.accdb`) : **import seulement** (aucune bibliothèque JavaScript ne sait écrire ce format). Pour aller vers Access, exportez en XML puis « Données externes > Fichier XML ». Cet import n'a pas été testé sur un vrai fichier Access.
-- Import SQL : le script est exécuté par SQLite ; un dump MySQL ou SQL Server peut nécessiter des retouches.
-- Excel : 1 048 576 lignes maximum par table.
-- Les fichiers non tabulaires d'un GTFS (ex. `locations.geojson`) ne sont pas inclus.
-- Bibliothèques embarquées dans `vendor/` (licences jointes), chargées à la demande : sql.js, mdb-reader.
-
-## Limites
-
-- Le calcul local ignore les interdictions de tourner.
-- L'historique d'annulation n'est pas conservé après fermeture de la page.
-
-- Les véhicules théoriques sont calculés à partir des horaires, ce ne sont pas des positions réelles.
-- Avec plusieurs flux actifs, l'horloge suit le fuseau du premier.
-- Itinéraires : marche estimée à vol d'oiseau (+25 %), sans réseau piéton ; tarifs et correspondances propres à une ligne (transfers.txt) non pris en compte.
-- « Feed Health » ne remplace pas le validateur officiel MobilityData.
+| js/ribbon.js, app.js | Ribbon UI and event handling |
+| js/i18n.js | Interface languages: English (default), French, Spanish, German, Italian, Portuguese |
