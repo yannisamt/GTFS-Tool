@@ -7,10 +7,7 @@ GTFS Tool is a feature-rich application designed to explore, visualize, create, 
 Originally conceived as a simple GTFS viewer, the project evolved into a comprehensive toolkit combining interactive visualization, data editing, real-time monitoring, multiple import/export formats and much more.
 
 The goal is simple: provide a powerful, versatile and accessible environment for anyone interested in working with public transport data.
-
-![](image-intégrée)
-
-![](image-intégrée)
+![](/screenshots/MAP.png)
 
 ## 🖥️ A complete desktop-style workspace
 
@@ -27,6 +24,8 @@ This approach provides:
 - A high-density, productivity-oriented user experience.
 
 The interface is deliberately designed to feel like a full-featured desktop productivity application rather than a conventional minimalist web dashboard.
+
+![](/screenshots/DATA.png)
 
 ## 🏠 Local-first architecture
 
@@ -64,6 +63,8 @@ GTFS Tool is not limited to reading existing datasets.
 Its integrated editing environment allows users to create and modify their own GTFS datasets.
 
 This makes it useful both for exploring existing transport networks and for producing custom datasets.
+
+![](/screenshots/EDIT.png)
 
 ## 📡 Real-time data
 
