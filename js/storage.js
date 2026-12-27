@@ -1,7 +1,7 @@
 /* Mémorisation au choix : IndexedDB, localStorage et/ou cookies. */
 "use strict";
 const Store = {
-  use: { idb: false, local: false, cookie: false },
+  use: { idb: true, local: true, cookie: false },
   KEY: "gtfsx",
   settings: { basemap: "", theme: "", accent: "", lang: "", router: "", valhalla: "", overpass: "", proxy: "", proxyMode: "fallback", keepKeys: false },
   active() { return this.use.idb || this.use.local || this.use.cookie; },

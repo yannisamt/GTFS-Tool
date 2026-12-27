@@ -3,6 +3,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nf = (n) => Math.round(n).toLocaleString(I18n.locale());
+const APP_VERSION = "27.1.2";
 const pad = (n) => String(n).padStart(2, "0");
 const hm = (s) => { s = ((s % 86400) + 86400) % 86400; return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60); };
 const hms = (s) => hm(s) + ":" + pad(Math.floor(((s % 60) + 60) % 60));

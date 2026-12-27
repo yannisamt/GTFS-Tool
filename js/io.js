@@ -177,7 +177,7 @@ function vehicleFeatures() {
 async function doExport(kind) {
   if (kind === "project") {
     const snap = Store.snapshot(true);
-    return download(`gtfs-tool-${T("projet")}.json`, JSON.stringify({ app: "gtfs-tool", ...snap }, null, 2), "application/json");
+    return download(`gtfs-tool-${T("projet")}.json`, JSON.stringify({ app: "gtfs-tool", version: APP_VERSION, ...snap }, null, 2), "application/json");
   }
   if (kind.startsWith("db-")) return DB.export(kind.slice(3));
   if (!F) return toast(T("Aucun flux actif."), true);

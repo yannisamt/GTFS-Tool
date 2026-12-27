@@ -112,5 +112,5 @@ function addUrls(text) {
   for (const u of urls) safeUrl(u) ? addFeed({ url: u }) : toast(T("URL ignorée (http ou https attendu) : {u}", { u }), true);
 }
 function aboutDialog() {
-  openDialog(`<h2 class="about"><img src="icons/app-192.png" alt="">GTFS Tool</h2><p>${T("Visualiseur GTFS et GTFS-Realtime entièrement côté client.")}</p><p class="mut">${T("Carte : MapLibre GL, OpenFreeMap, © contributeurs OpenStreetMap. Raccourcis : Espace (lecture), Échap (fermer), Ctrl+O (ouvrir).")}</p>`);
+  openDialog(`<h2 class="about"><img src="icons/icon.svg" alt="">GTFS Tool</h2><p class="mut">${T("Version")} ${APP_VERSION}</p><p>${T("Visualiseur GTFS et GTFS-Realtime entièrement côté client.")}</p><p class="mut">${T("Carte : MapLibre GL, OpenFreeMap, © contributeurs OpenStreetMap. Raccourcis : Espace (lecture), Échap (fermer), Ctrl+O (ouvrir).")}</p>`);
 }

@@ -1,8 +1,8 @@
 /* Couleur d'accent de l'application (en plus du mode clair / sombre). */
 "use strict";
 const Theme = {
-  DEFAULT: "#0078d7",
-  PRESETS: [["Bleu", "#0078d7"], ["Cyan", "#007c92"], ["Turquoise", "#008272"], ["Vert", "#107c10"], ["Olive", "#5d6b00"], ["Orange", "#c74a00"], ["Rouge", "#c50f1f"], ["Cramoisi", "#a4004f"], ["Magenta", "#b4009e"], ["Violet", "#5c2d91"], ["Indigo", "#3f3fbf"], ["Acier", "#4a5459"]],
+  DEFAULT: "#006d60",
+  PRESETS: [["Sarcelle", "#006d60"], ["Bleu", "#0078d7"], ["Cyan", "#007c92"], ["Turquoise", "#008272"], ["Vert", "#107c10"], ["Olive", "#5d6b00"], ["Orange", "#c74a00"], ["Rouge", "#c50f1f"], ["Cramoisi", "#a4004f"], ["Magenta", "#b4009e"], ["Violet", "#5c2d91"], ["Indigo", "#3f3fbf"], ["Acier", "#4a5459"]],
   valid: (c) => /^#[0-9a-f]{6}$/i.test(c || ""),
   contrastWithWhite(c) {
     const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(c.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });

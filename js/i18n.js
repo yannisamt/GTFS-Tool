@@ -639,6 +639,8 @@ const I18n = {
   "SQLite": ["SQLite", "SQLite", "SQLite", "SQLite", "SQLite"],
   "XML": ["XML", "XML", "XML", "XML", "XML"],
   "Excel": ["Excel", "Excel", "Excel", "Excel", "Excel"],
+  "Sarcelle": ["Dark teal", "Verde azulado", "Dunkles Blaugrün", "Verde petrolio", "Verde-azulado"],
+  "Version": ["Version", "Versión", "Version", "Versione", "Versão"],
   "stop_id en double": ["Duplicate stop_id", "stop_id duplicado", "Doppelte stop_id", "stop_id duplicato", "stop_id duplicado"],
   "Arrêt sans stop_id": ["Stop without stop_id", "Parada sin stop_id", "Haltestelle ohne stop_id", "Fermata senza stop_id", "Paragem sem stop_id"],
   "Arrêt sans nom": ["Stop without name", "Parada sin nombre", "Haltestelle ohne Namen", "Fermata senza nome", "Paragem sem nome"],
